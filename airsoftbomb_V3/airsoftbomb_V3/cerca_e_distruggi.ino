@@ -5,20 +5,26 @@ nel caso che la bomba venga piazzata la squadra di difesa deve disarmare la bomb
 del timer di detonazione, sarebbe meglio se implemento la radio altrimenti non ha senso la giocata*/
 
 void cerca_e_distruggi() {
-  pulisciescrivi("tempo", 0, 0);
-  scrivi("partita", 0, 1);
-  delay(1000);
+
   KeyState state = IDLE;
   unsigned long pressStart = 0;
-  
-  unsigned long val = 0;   // ms di pressione in tempo reale
+
+  unsigned long val = 0;  // ms di pressione in tempo reale
+  scrivi("tempo", 0, 0);
+  scrivi("partita", 0, 1);
   int tmp = inputTimer();
-  unsigned long GAME_DURATION = 60000 * tmp;  //tempo totale della partita
+
+
+  unsigned long GAME_DURATION = MINUTO * tmp;  //tempo totale della partita
   Serial.println(GAME_DURATION);
   pulisciescrivi("timer", 0, 0);
   scrivi("detonazione", 0, 1);
   delay(1000);
   int minuti_det = inputTimer();  // tempo del detonatore
+                                  //tempo necessario per disinnescare la bomba
+  scrivi("tempo", 0, 0);
+  scrivi("disinnesco", 0, 1);
+  unsigned long defuseTime = 1000 * inputTimer(true);  //tempo in ms per il disinnesco
   //finta sequena di armamento, basta premere 7 tasti a caso e la bomba si arma, giusto per fare una cosa stile CS
   const char allowed[] = "ABCD0123456789*#";
   int count = 0;
@@ -61,7 +67,7 @@ void cerca_e_distruggi() {
       lcd.clear();
       printStatoBomba("ARMATA");
       gameStartTime = millis();
-      GAME_DURATION = 60000 * minuti_det;
+      GAME_DURATION = MINUTO * minuti_det;
       break;  // attivare il conto alla rovescia
     }
   }

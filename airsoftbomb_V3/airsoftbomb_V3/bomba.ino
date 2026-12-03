@@ -11,7 +11,7 @@ void bomba() {
   unsigned long gameStartTime = 0;
   unsigned long pressStart = 0;
   unsigned long val = 0;   // ms di pressione in tempo reale
-  
+  unsigned int defuseTime = 20000;  //tempo in ms per il disinnesco
   KeyState state = IDLE;
   preGame(5000);
   gameStartTime = millis();  //aggiorna il momento di partenza del countdown con quello della partita effettiva

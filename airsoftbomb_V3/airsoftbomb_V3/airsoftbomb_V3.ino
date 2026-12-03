@@ -10,6 +10,8 @@ DISPOTIVO CHE FUNGE DA VARI TIPI DI OBIETTIVO PER VARIE GIOCATE SOFTAIR
 
 //inizializza istanza lcd
 LiquidCrystal_I2C lcd(0x27, 20, 4);
+LiquidCrystal_I2C lcd1(0xf1, 16,2);
+LiquidCrystal_I2C lcd_arr[2] = {lcd, lcd1};
 #define BUZZER_PIN 7
 #define SIRENA 12
 //PARAMETRI PER IL TASTIERINO ALFANUMERICO
@@ -37,6 +39,7 @@ unsigned long timerDuration = 0;
 bool timerRunning = false;
 bool timerDone = false;
 int minuti = 0;
+int inputTimer(bool secondi = false);
 
 //VARIABILI GLOBALI PER LA LETTURA/SCRITTURA IN EEPROM
 unsigned int defuseTime = 20000;  //tempo in ms per il disinnesco
@@ -55,10 +58,12 @@ const char* BTN_NAME[3] = { "AMERICA", "CINA", "RUSSIA" };
 char* modes[] = {
   "       BOMBA       ",
   "      PRESIDIO     ",
-  "       NITRO       ",
+  "       NITRO(wip)  ",
   "  CERCA&DISTRUGGI  ",
   "     COUNTDOWN     ",
   "     UPLINK(wip)   ",
+  "       SIRENA      "
+  "    IMPOSTAZIONI   ",
 };
 
 
@@ -87,7 +92,7 @@ void setup() {
 void loop() {
   aggiornaSirena();
   char customKey = customKeypad.getKey();
-  if (customKey == '#' && index < 5) {
+  if (customKey == '#' && index < 7) {
     index += 1;
     beep();
     scrivi(modes[index], 0, 1);
@@ -115,6 +120,12 @@ void loop() {
         break;
       case 5:
         uplink();
+        break;
+      case 6:
+        manSirena();
+        break;
+      case 7:
+        impostazioni();
         break;
     }
   }

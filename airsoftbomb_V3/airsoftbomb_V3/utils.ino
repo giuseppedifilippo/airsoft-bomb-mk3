@@ -131,9 +131,13 @@ void aggiornaCountdown(unsigned long remaining) {
 }
 
 //sequenza di input per timer generico, ritorna il valore per il timer come int non chiama un funzione timer
-int inputTimer() {
-  pulisciescrivi("imposta timer", 0, 0);
-  scrivi("mm conferma(A)", 2, 1);
+int inputTimer(bool secondi) {
+  char* unit = 'mm';
+ if (secondi) {
+  unit = 'ss';
+ }
+  scrivi("imposta timer", 0, 2);
+  scrivi(unit + 'conferma(A)', 2, 3);
 
   lcd.setCursor(0, 1);
   lcd.cursor();

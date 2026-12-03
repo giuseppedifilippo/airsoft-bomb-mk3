@@ -33,6 +33,10 @@ void impostazioni() {
       lcd.print(settings[setIndex]);
     } else if (customKey == 'A') {
       switch (setIndex) {
+        case 1:
+        pulisciescrivi("tempo disarmo in ss",0,0);
+        defuseTime = inputTimer();
+        break;
       }
     }
   }
